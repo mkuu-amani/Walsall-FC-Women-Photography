@@ -1,0 +1,465 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111111">
+
+<meta name="description" content="Walsall FC Women matchday photography by Mkuu Amani Photography.">
+
+<title>Walsall FC Women | Mkuu Amani Photography</title>
+
+<style>
+:root {
+  --black: #111;
+  --dark: #191919;
+  --white: #f5f5f2;
+  --muted: #999;
+  --red: #c62828;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--black);
+  color: var(--white);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+header {
+  padding: 25px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #333;
+}
+
+.brand {
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.brand span {
+  display: block;
+  margin-top: 5px;
+  font-size: 9px;
+  font-weight: normal;
+  color: var(--muted);
+  letter-spacing: 3px;
+}
+
+nav {
+  display: flex;
+  gap: 25px;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+nav a:hover {
+  color: #e45b5b;
+}
+
+.hero {
+  min-height: 570px;
+  display: flex;
+  align-items: flex-end;
+  padding: 70px 7%;
+  background:
+    linear-gradient(0deg, rgba(0,0,0,.9), rgba(0,0,0,.08)),
+    url("images/featured.jpg") center 35% / cover no-repeat,
+    #292929;
+}
+
+.hero-content {
+  max-width: 750px;
+}
+
+.eyebrow {
+  color: #e45b5b;
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  margin: 18px 0;
+  font-size: clamp(42px, 7vw, 82px);
+  line-height: .95;
+  text-transform: uppercase;
+  letter-spacing: -3px;
+}
+
+.hero p {
+  color: #ddd;
+  font-size: 15px;
+  line-height: 1.7;
+  max-width: 520px;
+}
+
+.button {
+  display: inline-block;
+  margin-top: 18px;
+  padding: 14px 22px;
+  background: var(--white);
+  color: var(--black);
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.section {
+  padding: 75px 6%;
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  margin-bottom: 35px;
+  gap: 20px;
+}
+
+.section-heading h2 {
+  margin: 8px 0 0;
+  font-size: clamp(28px, 4vw, 42px);
+  text-transform: uppercase;
+  letter-spacing: -1px;
+}
+
+.section-heading p {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.gallery {
+  columns: 3 280px;
+  column-gap: 18px;
+}
+
+.photo {
+  display: inline-block;
+  width: 100%;
+  margin: 0 0 18px;
+  break-inside: avoid;
+  background: var(--dark);
+}
+
+.photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: opacity .3s ease;
+}
+
+.photo:hover img {
+  opacity: .82;
+}
+
+.photo-caption {
+  padding: 13px 14px 16px;
+}
+
+.photo-caption h3 {
+  margin: 0 0 6px;
+  font-size: 13px;
+  text-transform: uppercase;
+}
+
+.photo-caption p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.matches {
+  background: #181818;
+}
+
+.match-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.match-card {
+  padding: 25px;
+  border: 1px solid #353535;
+  transition: border-color .2s ease;
+}
+
+.match-card:hover {
+  border-color: #c62828;
+}
+
+.match-card small {
+  color: #e45b5b;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 10px;
+}
+
+.match-card h3 {
+  font-size: 20px;
+  margin: 13px 0;
+  text-transform: uppercase;
+}
+
+.match-card p {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.about {
+  max-width: 760px;
+  margin: auto;
+  text-align: center;
+}
+
+.about h2 {
+  font-size: 34px;
+  text-transform: uppercase;
+}
+
+.about p {
+  color: #bbb;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+footer {
+  padding: 35px 6%;
+  border-top: 1px solid #333;
+  text-align: center;
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: 1px;
+  line-height: 2;
+}
+
+footer strong {
+  color: var(--white);
+}
+
+@media (max-width: 700px) {
+  header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  nav {
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+
+  .hero {
+    min-height: 470px;
+    padding: 45px 6%;
+  }
+
+  .section {
+    padding: 55px 5%;
+  }
+
+  .gallery {
+    columns: 2 150px;
+    column-gap: 10px;
+  }
+
+  .photo {
+    margin-bottom: 10px;
+  }
+
+  .photo-caption {
+    padding: 10px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <a class="brand" href="#">
+    MKUU AMANI
+    <span>PHOTOGRAPHY</span>
+  </a>
+
+  <nav>
+    <a href="#latest">Latest</a>
+    <a href="#galleries">Galleries</a>
+    <a href="#archive">Season Archive</a>
+    <a href="#about">About</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-content">
+    <div class="eyebrow">Mkuu Amani Photography presents</div>
+
+    <h1>Walsall FC<br>Women</h1>
+
+    <p>
+      The matchday moments, the action, the emotion
+      and the stories beyond the final whistle.
+      A photographic record of Walsall FC Women.
+    </p>
+
+    <a class="button" href="#galleries">Explore the photography</a>
+  </div>
+</section>
+
+<section class="section" id="latest">
+  <div class="section-heading">
+    <div>
+      <div class="eyebrow">On the pitch</div>
+      <h2>Latest Match</h2>
+    </div>
+    <p>Matchday photography</p>
+  </div>
+
+  <div class="gallery" id="latest-gallery"></div>
+</section>
+
+<section class="section matches" id="galleries">
+  <div class="section-heading">
+    <div>
+      <div class="eyebrow">The photographic record</div>
+      <h2>Match Galleries</h2>
+    </div>
+    <p>Moments from the season</p>
+  </div>
+
+  <div class="match-list" id="match-list"></div>
+</section>
+
+<section class="section" id="archive">
+  <div class="section-heading">
+    <div>
+      <div class="eyebrow">The seasons</div>
+      <h2>Season Archive</h2>
+    </div>
+  </div>
+
+  <p style="color:#999;font-size:13px;line-height:1.8;">
+    A growing archive of Walsall FC Women matchday photography.
+  </p>
+</section>
+
+<section class="section" id="about">
+  <div class="about">
+    <div class="eyebrow">Behind the camera</div>
+    <h2>Mkuu Amani Photography</h2>
+    <p>
+      Independent football photography documenting
+      Walsall FC Women through the lens.
+      Capturing the action, the atmosphere and the
+      moments that make matchdays memorable.
+    </p>
+  </div>
+</section>
+
+<footer>
+  <strong>MKUU AMANI PHOTOGRAPHY</strong><br>
+  Walsall FC Women — Matchday Photography<br>
+  © <span id="year"></span> Mkuu Amani. All rights reserved.
+</footer>
+
+<script>
+/*
+  ADD YOUR PHOTOGRAPHS HERE.
+
+  Put the image files in the images folder.
+  Then enter their filenames below.
+*/
+
+const latestMatch = {
+  title: "Latest Match",
+  date: "Matchday",
+  opponent: "Opponent",
+  photos: [
+    {
+      file: "photo-01.jpg",
+      title: "Matchday Moment",
+      caption: "Walsall FC Women"
+    },
+    {
+      file: "photo-02.jpg",
+      title: "The Action",
+      caption: "On the pitch"
+    },
+    {
+      file: "photo-03.jpg",
+      title: "The Challenge",
+      caption: "Matchday"
+    }
+  ]
+};
+
+const matches = [
+  {
+    title: "Latest Match",
+    date: "Matchday",
+    opponent: "Opponent",
+    folder: "latest"
+  }
+];
+
+function renderLatest() {
+  const gallery = document.getElementById("latest-gallery");
+
+  gallery.innerHTML = latestMatch.photos.map(photo => `
+    <article class="photo">
+      <img
+        src="images/${photo.file}"
+        alt="${photo.title}"
+        loading="lazy"
+        onerror="this.style.display='none'"
+      >
+      <div class="photo-caption">
+        <h3>${photo.title}</h3>
+        <p>${photo.caption}</p>
+      </div>
+    </article>
+  `).join("");
+}
+
+function renderMatches() {
+  const list = document.getElementById("match-list");
+
+  list.innerHTML = matches.map(match => `
+    <article class="match-card">
+      <small>${match.date}</small>
+      <h3>${match.title}</h3>
+      <p>Walsall FC Women vs ${match.opponent}</p>
+    </article>
+  `).join("");
+}
+
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+
+renderLatest();
+renderMatches();
+</script>
+
+</body>
+</html>
