@@ -8,15 +8,15 @@
 
 <meta name="description" content="Walsall FC Women matchday photography by Mkuu Amani Photography.">
 
-<title>Walsall FC Women | Mkuu Amani Photography</title>
+<title>Walsall FC Women — Mkuu Amani Photography</title>
 
 <style>
 :root {
-  --black: #111;
-  --dark: #191919;
-  --white: #f5f5f2;
-  --muted: #999;
-  --red: #c62828;
+  --black: #111111;
+  --white: #f4f3ef;
+  --grey: #929292;
+  --line: #333333;
+  --red: #b92d32;
 }
 
 * {
@@ -32,6 +32,7 @@ body {
   background: var(--black);
   color: var(--white);
   font-family: Arial, Helvetica, sans-serif;
+  -webkit-font-smoothing: antialiased;
 }
 
 a {
@@ -39,257 +40,351 @@ a {
   text-decoration: none;
 }
 
+img {
+  display: block;
+  width: 100%;
+}
+
+/* HEADER */
+
 header {
-  padding: 25px 6%;
+  height: 86px;
+  padding: 0 7%;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  border-bottom: 1px solid #333;
+  border-bottom: 1px solid var(--line);
 }
 
-.brand {
-  font-size: 19px;
+.logo {
+  font-size: 17px;
   font-weight: 800;
-  letter-spacing: 2px;
+  letter-spacing: 2.5px;
 }
 
-.brand span {
+.logo span {
   display: block;
   margin-top: 5px;
+  color: var(--grey);
   font-size: 9px;
   font-weight: normal;
-  color: var(--muted);
-  letter-spacing: 3px;
+  letter-spacing: 4px;
 }
 
 nav {
   display: flex;
-  gap: 25px;
-  font-size: 12px;
+  gap: 32px;
+}
+
+nav a {
+  color: #cccccc;
+  font-size: 10px;
+  letter-spacing: 1.5px;
   text-transform: uppercase;
-  letter-spacing: 1px;
+  transition: color .2s;
 }
 
 nav a:hover {
-  color: #e45b5b;
+  color: white;
 }
 
+/* HERO */
+
 .hero {
-  min-height: 570px;
+  min-height: 610px;
+  position: relative;
   display: flex;
   align-items: flex-end;
-  padding: 70px 7%;
+  padding: 75px 9%;
   background:
-    linear-gradient(0deg, rgba(0,0,0,.9), rgba(0,0,0,.08)),
+    linear-gradient(
+      0deg,
+      rgba(0,0,0,.85) 0%,
+      rgba(0,0,0,.15) 75%
+    ),
     url("images/featured.jpg") center 35% / cover no-repeat,
-    #292929;
+    #222;
 }
 
 .hero-content {
-  max-width: 750px;
+  max-width: 780px;
 }
 
-.eyebrow {
-  color: #e45b5b;
-  font-size: 11px;
+.kicker {
+  color: #e2a1a1;
+  font-size: 10px;
   font-weight: bold;
   letter-spacing: 3px;
   text-transform: uppercase;
 }
 
 .hero h1 {
-  margin: 18px 0;
-  font-size: clamp(42px, 7vw, 82px);
-  line-height: .95;
+  margin: 20px 0 14px;
+  font-size: clamp(48px, 8vw, 100px);
+  line-height: .88;
+  letter-spacing: -5px;
+  font-weight: 800;
   text-transform: uppercase;
-  letter-spacing: -3px;
 }
 
 .hero p {
-  color: #ddd;
-  font-size: 15px;
-  line-height: 1.7;
-  max-width: 520px;
+  max-width: 450px;
+  color: #dedede;
+  font-size: 14px;
+  line-height: 1.8;
 }
 
-.button {
+.hero-link {
   display: inline-block;
-  margin-top: 18px;
-  padding: 14px 22px;
-  background: var(--white);
-  color: var(--black);
-  font-size: 11px;
+  margin-top: 23px;
+  padding-bottom: 7px;
+  border-bottom: 1px solid white;
+  font-size: 10px;
   font-weight: bold;
-  letter-spacing: 1px;
+  letter-spacing: 2px;
   text-transform: uppercase;
 }
 
+/* GENERAL SECTIONS */
+
 .section {
-  padding: 75px 6%;
+  padding: 100px 9%;
 }
 
-.section-heading {
+.section-top {
   display: flex;
   justify-content: space-between;
-  align-items: end;
-  margin-bottom: 35px;
+  align-items: flex-end;
+  margin-bottom: 42px;
   gap: 20px;
 }
 
-.section-heading h2 {
-  margin: 8px 0 0;
-  font-size: clamp(28px, 4vw, 42px);
-  text-transform: uppercase;
-  letter-spacing: -1px;
-}
-
-.section-heading p {
-  color: var(--muted);
-  font-size: 12px;
-}
-
-.gallery {
-  columns: 3 280px;
-  column-gap: 18px;
-}
-
-.photo {
-  display: inline-block;
-  width: 100%;
-  margin: 0 0 18px;
-  break-inside: avoid;
-  background: var(--dark);
-}
-
-.photo img {
-  display: block;
-  width: 100%;
-  height: auto;
-  transition: opacity .3s ease;
-}
-
-.photo:hover img {
-  opacity: .82;
-}
-
-.photo-caption {
-  padding: 13px 14px 16px;
-}
-
-.photo-caption h3 {
-  margin: 0 0 6px;
-  font-size: 13px;
-  text-transform: uppercase;
-}
-
-.photo-caption p {
-  margin: 0;
-  color: var(--muted);
-  font-size: 11px;
-  line-height: 1.5;
-}
-
-.matches {
-  background: #181818;
-}
-
-.match-list {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 16px;
-}
-
-.match-card {
-  padding: 25px;
-  border: 1px solid #353535;
-  transition: border-color .2s ease;
-}
-
-.match-card:hover {
-  border-color: #c62828;
-}
-
-.match-card small {
-  color: #e45b5b;
-  text-transform: uppercase;
-  letter-spacing: 2px;
+.section-label {
+  color: #c77b7b;
   font-size: 10px;
-}
-
-.match-card h3 {
-  font-size: 20px;
-  margin: 13px 0;
+  font-weight: bold;
+  letter-spacing: 3px;
   text-transform: uppercase;
 }
 
-.match-card p {
-  color: var(--muted);
+.section h2 {
+  margin: 12px 0 0;
+  font-size: clamp(32px, 5vw, 53px);
+  line-height: 1;
+  letter-spacing: -2px;
+  text-transform: uppercase;
+}
+
+.section-note {
+  color: var(--grey);
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+/* LATEST MATCH */
+
+.latest-layout {
+  display: grid;
+  grid-template-columns: 1.55fr 1fr;
+  gap: 25px;
+  align-items: stretch;
+}
+
+.latest-main {
+  min-width: 0;
+}
+
+.latest-main img {
+  height: 100%;
+  min-height: 390px;
+  object-fit: cover;
+  background: #222;
+}
+
+.latest-side {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.supporting-photo {
+  flex: 1;
+  min-height: 175px;
+  overflow: hidden;
+  background: #222;
+}
+
+.supporting-photo img {
+  height: 100%;
+  min-height: 175px;
+  object-fit: cover;
+  transition: transform .5s ease;
+}
+
+.latest-layout img:hover {
+  transform: scale(1.025);
+}
+
+.match-caption {
+  margin-top: 22px;
+}
+
+.match-caption h3 {
+  margin: 0 0 9px;
+  font-size: 17px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.match-caption p {
+  margin: 0;
+  color: var(--grey);
   font-size: 12px;
+  line-height: 1.7;
 }
 
-.about {
-  max-width: 760px;
-  margin: auto;
-  text-align: center;
+/* ARCHIVE INTRODUCTION */
+
+.archive {
+  background: #191919;
+  border-top: 1px solid #292929;
+  border-bottom: 1px solid #292929;
 }
 
-.about h2 {
-  font-size: 34px;
-  text-transform: uppercase;
+.archive-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
 }
 
-.about p {
-  color: #bbb;
+.archive h2 {
+  max-width: 480px;
+}
+
+.archive-description {
+  color: #aaa;
   font-size: 14px;
   line-height: 1.9;
 }
 
+.archive-link {
+  display: inline-block;
+  margin-top: 20px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #888;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+/* FOOTER */
+
 footer {
-  padding: 35px 6%;
-  border-top: 1px solid #333;
-  text-align: center;
-  color: var(--muted);
-  font-size: 11px;
-  letter-spacing: 1px;
-  line-height: 2;
+  padding: 55px 9%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
 }
 
-footer strong {
-  color: var(--white);
+.footer-brand {
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 2px;
 }
 
-@media (max-width: 700px) {
+.footer-brand span {
+  display: block;
+  margin-top: 7px;
+  color: var(--grey);
+  font-size: 9px;
+  font-weight: normal;
+  letter-spacing: 2px;
+}
+
+.footer-copy {
+  color: var(--grey);
+  font-size: 10px;
+  text-align: right;
+  line-height: 1.8;
+}
+
+/* MOBILE */
+
+@media (max-width: 750px) {
+
   header {
-    align-items: flex-start;
+    height: auto;
+    padding: 24px 6%;
     flex-direction: column;
-    gap: 20px;
+    align-items: flex-start;
+    gap: 23px;
   }
 
   nav {
+    gap: 19px;
     flex-wrap: wrap;
-    gap: 15px;
+  }
+
+  nav a {
+    font-size: 9px;
   }
 
   .hero {
-    min-height: 470px;
-    padding: 45px 6%;
+    min-height: 490px;
+    padding: 55px 7%;
+  }
+
+  .hero h1 {
+    letter-spacing: -3px;
   }
 
   .section {
-    padding: 55px 5%;
+    padding: 70px 6%;
   }
 
-  .gallery {
-    columns: 2 150px;
-    column-gap: 10px;
+  .section-top {
+    align-items: flex-start;
+    flex-direction: column;
   }
 
-  .photo {
-    margin-bottom: 10px;
+  .latest-layout {
+    grid-template-columns: 1fr;
   }
 
-  .photo-caption {
-    padding: 10px;
+  .latest-main img {
+    min-height: 280px;
+    max-height: 430px;
+  }
+
+  .latest-side {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .supporting-photo {
+    min-height: 150px;
+  }
+
+  .supporting-photo img {
+    min-height: 150px;
+  }
+
+  .archive-content {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  footer {
+    padding: 40px 6%;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .footer-copy {
+    text-align: left;
   }
 }
 </style>
@@ -298,168 +393,180 @@ footer strong {
 <body>
 
 <header>
-  <a class="brand" href="#">
+
+  <a href="#" class="logo">
     MKUU AMANI
     <span>PHOTOGRAPHY</span>
   </a>
 
   <nav>
-    <a href="#latest">Latest</a>
-    <a href="#galleries">Galleries</a>
-    <a href="#archive">Season Archive</a>
+    <a href="#latest">Latest Match</a>
+    <a href="#archive">Matchday Archive</a>
     <a href="#about">About</a>
   </nav>
+
 </header>
 
-<section class="hero">
-  <div class="hero-content">
-    <div class="eyebrow">Mkuu Amani Photography presents</div>
 
-    <h1>Walsall FC<br>Women</h1>
+<!-- FEATURED PHOTOGRAPH -->
+
+<section class="hero">
+
+  <div class="hero-content">
+
+    <div class="kicker">
+      An independent photographic project
+    </div>
+
+    <h1>
+      Walsall FC<br>
+      Women
+    </h1>
 
     <p>
-      The matchday moments, the action, the emotion
-      and the stories beyond the final whistle.
-      A photographic record of Walsall FC Women.
+      Matchday photography. The action, the atmosphere
+      and the moments that tell the story of the game.
     </p>
 
-    <a class="button" href="#galleries">Explore the photography</a>
+    <a href="#latest" class="hero-link">
+      Explore the photographs →
+    </a>
+
   </div>
+
 </section>
+
+
+<!-- LATEST MATCH -->
 
 <section class="section" id="latest">
-  <div class="section-heading">
+
+  <div class="section-top">
+
     <div>
-      <div class="eyebrow">On the pitch</div>
+      <div class="section-label">On the pitch</div>
       <h2>Latest Match</h2>
     </div>
-    <p>Matchday photography</p>
-  </div>
 
-  <div class="gallery" id="latest-gallery"></div>
-</section>
-
-<section class="section matches" id="galleries">
-  <div class="section-heading">
-    <div>
-      <div class="eyebrow">The photographic record</div>
-      <h2>Match Galleries</h2>
+    <div class="section-note">
+      WALSALL FC WOMEN
     </div>
-    <p>Moments from the season</p>
+
   </div>
 
-  <div class="match-list" id="match-list"></div>
-</section>
+  <div class="latest-layout">
 
-<section class="section" id="archive">
-  <div class="section-heading">
-    <div>
-      <div class="eyebrow">The seasons</div>
-      <h2>Season Archive</h2>
+    <div class="latest-main">
+
+      <img
+        src="images/photo-01.jpg"
+        alt="Walsall FC Women matchday photography"
+      >
+
+      <div class="match-caption">
+        <h3>Matchday in focus</h3>
+        <p>
+          Selected photography from Walsall FC Women.
+        </p>
+      </div>
+
     </div>
+
+    <div class="latest-side">
+
+      <div class="supporting-photo">
+        <img
+          src="images/photo-02.jpg"
+          alt="Walsall FC Women match action"
+        >
+      </div>
+
+      <div class="supporting-photo">
+        <img
+          src="images/photo-03.jpg"
+          alt="Walsall FC Women matchday moments"
+        >
+      </div>
+
+    </div>
+
   </div>
 
-  <p style="color:#999;font-size:13px;line-height:1.8;">
-    A growing archive of Walsall FC Women matchday photography.
-  </p>
 </section>
+
+
+<!-- MATCHDAY ARCHIVE -->
+
+<section class="section archive" id="archive">
+
+  <div class="archive-content">
+
+    <div>
+      <div class="section-label">The photographic record</div>
+      <h2>A Season in Frames</h2>
+    </div>
+
+    <div class="archive-description">
+
+      <p>
+        Every fixture has its own story. This is a growing
+        photographic record of Walsall FC Women, documenting
+        the season one matchday at a time.
+      </p>
+
+      <a href="#latest" class="archive-link">
+        Explore matchday photography →
+      </a>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- ABOUT -->
 
 <section class="section" id="about">
-  <div class="about">
-    <div class="eyebrow">Behind the camera</div>
-    <h2>Mkuu Amani Photography</h2>
-    <p>
-      Independent football photography documenting
-      Walsall FC Women through the lens.
-      Capturing the action, the atmosphere and the
-      moments that make matchdays memorable.
-    </p>
-  </div>
+
+  <div class="section-label">Behind the camera</div>
+
+  <h2>Mkuu Amani<br>Photography</h2>
+
+  <p style="
+    max-width:570px;
+    color:#aaa;
+    font-size:14px;
+    line-height:1.9;
+    margin-top:25px;
+  ">
+    An independent photographic project documenting
+    Walsall FC Women through matchday photography.
+  </p>
+
 </section>
 
+
 <footer>
-  <strong>MKUU AMANI PHOTOGRAPHY</strong><br>
-  Walsall FC Women — Matchday Photography<br>
-  © <span id="year"></span> Mkuu Amani. All rights reserved.
+
+  <div class="footer-brand">
+    MKUU AMANI PHOTOGRAPHY
+    <span>WALSALL FC WOMEN</span>
+  </div>
+
+  <div class="footer-copy">
+    © <span id="year"></span> Mkuu Amani<br>
+    All rights reserved.
+  </div>
+
 </footer>
 
+
 <script>
-/*
-  ADD YOUR PHOTOGRAPHS HERE.
-
-  Put the image files in the images folder.
-  Then enter their filenames below.
-*/
-
-const latestMatch = {
-  title: "Latest Match",
-  date: "Matchday",
-  opponent: "Opponent",
-  photos: [
-    {
-      file: "photo-01.jpg",
-      title: "Matchday Moment",
-      caption: "Walsall FC Women"
-    },
-    {
-      file: "photo-02.jpg",
-      title: "The Action",
-      caption: "On the pitch"
-    },
-    {
-      file: "photo-03.jpg",
-      title: "The Challenge",
-      caption: "Matchday"
-    }
-  ]
-};
-
-const matches = [
-  {
-    title: "Latest Match",
-    date: "Matchday",
-    opponent: "Opponent",
-    folder: "latest"
-  }
-];
-
-function renderLatest() {
-  const gallery = document.getElementById("latest-gallery");
-
-  gallery.innerHTML = latestMatch.photos.map(photo => `
-    <article class="photo">
-      <img
-        src="images/${photo.file}"
-        alt="${photo.title}"
-        loading="lazy"
-        onerror="this.style.display='none'"
-      >
-      <div class="photo-caption">
-        <h3>${photo.title}</h3>
-        <p>${photo.caption}</p>
-      </div>
-    </article>
-  `).join("");
-}
-
-function renderMatches() {
-  const list = document.getElementById("match-list");
-
-  list.innerHTML = matches.map(match => `
-    <article class="match-card">
-      <small>${match.date}</small>
-      <h3>${match.title}</h3>
-      <p>Walsall FC Women vs ${match.opponent}</p>
-    </article>
-  `).join("");
-}
-
 document.getElementById("year").textContent =
   new Date().getFullYear();
-
-renderLatest();
-renderMatches();
 </script>
 
 </body>
 </html>
+
