@@ -362,9 +362,7 @@ footer {
 
   </div>
 
-  <div class="gallery" id="gallery">
-
-  </div>
+  <div class="gallery" id="gallery"></div>
 
 </section>
 
@@ -396,10 +394,33 @@ footer {
 
 
 <script>
-const galleryItems = document.querySelectorAll(".gallery-item img");
-const featuredImg = document.querySelector("#featured img");
+// Photo directory — add new filenames here as you upload them
+const galleryPhotos = [
+  "https://mkuu-amani.github.io/Walsall-FC-Women-Photography/images/photo-01.jpg",
+  "https://mkuu-amani.github.io/Walsall-FC-Women-Photography/images/photo-02.jpg",
+  "https://mkuu-amani.github.io/Walsall-FC-Women-Photography/images/photo-03.jpg"
+];
 
-// Build a full list: featured first, then gallery
+const gallery = document.getElementById("gallery");
+
+// Generate gallery thumbnails
+galleryPhotos.forEach((src, index) => {
+  const button = document.createElement("button");
+  button.className = "gallery-item";
+
+  const img = document.createElement("img");
+  img.src = src;
+  img.alt = `Sutton v Walsall FC Women — photograph ${index + 1}`;
+  img.loading = "lazy";
+
+  button.appendChild(img);
+  gallery.appendChild(button);
+});
+
+// Lightbox setup
+const featuredImg = document.querySelector("#featured img");
+const galleryItems = document.querySelectorAll(".gallery-item img");
+
 const allPhotos = [];
 if (featuredImg) allPhotos.push(featuredImg);
 galleryItems.forEach(img => allPhotos.push(img));
@@ -433,12 +454,12 @@ function closeLightbox() {
   document.body.style.overflow = "";
 }
 
-// Featured image opens lightbox at index 0
+// Featured image = entry point (opens at first slide)
 if (featuredImg) {
   featuredImg.parentElement.addEventListener("click", () => openLightbox(0));
 }
 
-// Gallery items open at their correct index (featured is 0, so gallery starts at 1)
+// Gallery thumbnails open at their position in the full sequence
 galleryItems.forEach((photo, i) => {
   photo.parentElement.addEventListener("click", () => {
     openLightbox(i + (featuredImg ? 1 : 0));
@@ -446,9 +467,7 @@ galleryItems.forEach((photo, i) => {
 });
 
 document.getElementById("close").addEventListener("click", closeLightbox);
-
 document.getElementById("previous").addEventListener("click", () => showPhoto(current - 1));
-
 document.getElementById("next").addEventListener("click", () => showPhoto(current + 1));
 
 lightbox.addEventListener("click", event => {
@@ -457,15 +476,14 @@ lightbox.addEventListener("click", event => {
 
 document.addEventListener("keydown", event => {
   if (!lightbox.classList.contains("open")) return;
-
   if (event.key === "Escape") closeLightbox();
   if (event.key === "ArrowLeft") showPhoto(current - 1);
   if (event.key === "ArrowRight") showPhoto(current + 1);
 });
 
-// Year
 document.getElementById("year").textContent = new Date().getFullYear();
 </script>
 
 </body>
 </html>
+
