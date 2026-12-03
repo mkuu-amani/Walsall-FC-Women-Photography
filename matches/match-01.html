@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -105,6 +104,7 @@ header {
 
 .featured {
   padding: 0 7%;
+  cursor: pointer;
 }
 
 .featured img {
@@ -173,7 +173,6 @@ header {
   opacity: .85;
 }
 
-
 /* LIGHTBOX */
 
 .lightbox {
@@ -206,6 +205,8 @@ header {
   color: white;
   cursor: pointer;
   font-size: 35px;
+  min-width: 44px;
+  min-height: 44px;
 }
 
 .close {
@@ -278,7 +279,7 @@ footer {
   }
 
   .lightbox {
-    padding: 50px 35px;
+    padding: 50px 20px;
   }
 
   .previous {
@@ -335,11 +336,12 @@ footer {
 
 <!-- FEATURED IMAGE -->
 
-<section class="featured">
+<section class="featured" id="featured">
 
   <img
     src="../images/featured.jpg"
     alt="Sutton v Walsall FC Women featured match photograph"
+    loading="lazy"
   >
 
 </section>
@@ -360,75 +362,85 @@ footer {
 
   </div>
 
-  <div class="gallery">
+  <div class="gallery" id="gallery">
 
     <button class="gallery-item">
       <img
         src="../images/photo-01.jpg"
         alt="Sutton v Walsall FC Women — photograph 1"
+        loading="lazy"
       >
     </button>
 
     <button class="gallery-item">
       <img
         src="../images/photo-02.jpg"
-        alt="Sutton v Walsall FC Women — photograph 1"
+        alt="Sutton v Walsall FC Women — photograph 2"
+        loading="lazy"
       >
     </button>
 
     <button class="gallery-item">
       <img
         src="../images/photo-03.jpg"
-        alt="Sutton v Walsall FC Women — photograph 1"
+        alt="Sutton v Walsall FC Women — photograph 3"
+        loading="lazy"
       >
     </button>
 
     <button class="gallery-item">
       <img
         src="../images/photo-04.jpg"
-        alt="Sutton v Walsall FC Women — photograph 1"
+        alt="Sutton v Walsall FC Women — photograph 4"
+        loading="lazy"
       >
     </button>
 
     <button class="gallery-item">
       <img
         src="../images/photo-05.jpg"
-        alt="Sutton v Walsall FC Women — photograph 1"
+        alt="Sutton v Walsall FC Women — photograph 5"
+        loading="lazy"
       >
     </button>
 
     <button class="gallery-item">
       <img
         src="../images/photo-06.jpg"
-        alt="Sutton v Walsall FC Women — photograph 2"
+        alt="Sutton v Walsall FC Women — photograph 6"
+        loading="lazy"
       >
     </button>
 
     <button class="gallery-item">
       <img
         src="../images/photo-07.jpg"
-        alt="Sutton v Walsall FC Women — photograph 3"
+        alt="Sutton v Walsall FC Women — photograph 7"
+        loading="lazy"
       >
     </button>
 
     <button class="gallery-item">
       <img
         src="../images/photo-08.jpg"
-        alt="Sutton v Walsall FC Women — photograph 4"
+        alt="Sutton v Walsall FC Women — photograph 8"
+        loading="lazy"
       >
     </button>
 
-     <button class="gallery-item">
+    <button class="gallery-item">
       <img
         src="../images/photo-09.jpg"
-        alt="Sutton v Walsall FC Women — photograph 5"
+        alt="Sutton v Walsall FC Women — photograph 9"
+        loading="lazy"
       >
     </button>
 
-     <button class="gallery-item">
+    <button class="gallery-item">
       <img
         src="../images/photo-10.jpg"
-        alt="Sutton v Walsall FC Women — photograph 6"
+        alt="Sutton v Walsall FC Women — photograph 10"
+        loading="lazy"
       >
     </button>
 
@@ -439,7 +451,7 @@ footer {
 
 <!-- LIGHTBOX -->
 
-<div class="lightbox" id="lightbox">
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photograph viewer">
 
   <button class="close" id="close" aria-label="Close">×</button>
 
@@ -464,9 +476,13 @@ footer {
 
 
 <script>
-const thumbnails = [
-  ...document.querySelectorAll(".gallery-item img")
-];
+const galleryItems = document.querySelectorAll(".gallery-item img");
+const featuredImg = document.querySelector("#featured img");
+
+// Build a full list: featured first, then gallery
+const allPhotos = [];
+if (featuredImg) allPhotos.push(featuredImg);
+galleryItems.forEach(img => allPhotos.push(img));
 
 const lightbox = document.getElementById("lightbox");
 const lightboxImage = document.getElementById("lightbox-image");
@@ -475,13 +491,14 @@ const counter = document.getElementById("counter");
 let current = 0;
 
 function showPhoto(index) {
-  current = (index + thumbnails.length) % thumbnails.length;
+  if (!allPhotos.length) return;
+  current = (index + allPhotos.length) % allPhotos.length;
 
-  lightboxImage.src = thumbnails[current].src;
-  lightboxImage.alt = thumbnails[current].alt;
+  const photo = allPhotos[current];
+  lightboxImage.src = photo.src;
+  lightboxImage.alt = photo.alt || "Matchday photograph";
 
-  counter.textContent =
-    `${current + 1} / ${thumbnails.length}`;
+  counter.textContent = `${current + 1} / ${allPhotos.length}`;
 }
 
 function openLightbox(index) {
@@ -496,28 +513,26 @@ function closeLightbox() {
   document.body.style.overflow = "";
 }
 
-thumbnails.forEach((photo, index) => {
+// Featured image opens lightbox at index 0
+if (featuredImg) {
+  featuredImg.parentElement.addEventListener("click", () => openLightbox(0));
+}
+
+// Gallery items open at their correct index (featured is 0, so gallery starts at 1)
+galleryItems.forEach((photo, i) => {
   photo.parentElement.addEventListener("click", () => {
-    openLightbox(index);
+    openLightbox(i + (featuredImg ? 1 : 0));
   });
 });
 
-document.getElementById("close").addEventListener(
-  "click", closeLightbox
-);
+document.getElementById("close").addEventListener("click", closeLightbox);
 
-document.getElementById("previous").addEventListener(
-  "click", () => showPhoto(current - 1)
-);
+document.getElementById("previous").addEventListener("click", () => showPhoto(current - 1));
 
-document.getElementById("next").addEventListener(
-  "click", () => showPhoto(current + 1)
-);
+document.getElementById("next").addEventListener("click", () => showPhoto(current + 1));
 
 lightbox.addEventListener("click", event => {
-  if (event.target === lightbox) {
-    closeLightbox();
-  }
+  if (event.target === lightbox) closeLightbox();
 });
 
 document.addEventListener("keydown", event => {
@@ -528,8 +543,8 @@ document.addEventListener("keydown", event => {
   if (event.key === "ArrowRight") showPhoto(current + 1);
 });
 
-document.getElementById("year").textContent =
-  new Date().getFullYear();
+// Year
+document.getElementById("year").textContent = new Date().getFullYear();
 </script>
 
 </body>
